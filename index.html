@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MzzFam - Stockage Familial</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🎬 MzzFam</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#films" class="nav-link active">Films</a></li>
+                    <li><a href="#photos" class="nav-link">Photos & Vidéos</a></li>
+                    <li><a href="#projets" class="nav-link">Mes Projets</a></li>
+                    <li><a href="#admin" class="nav-link admin-link">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Films -->
+    <section id="films" class="section active">
+        <div class="container">
+            <h2 class="section-title">Films Familiaux</h2>
+            <div class="search-bar">
+                <input type="text" id="search-films" placeholder="Rechercher un film...">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="action">Action</button>
+                <button class="filter-btn" data-filter="comedie">Comédie</button>
+                <button class="filter-btn" data-filter="drame">Drame</button>
+                <button class="filter-btn" data-filter="animation">Animation</button>
+            </div>
+            <div id="films-grid" class="content-grid">
+                <!-- Les films seront chargés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Photos & Vidéos -->
+    <section id="photos" class="section">
+        <div class="container">
+            <h2 class="section-title">Photos & Vidéos</h2>
+            <div class="upload-zone">
+                <input type="file" id="file-upload" multiple accept="image/*,video/*" hidden>
+                <button class="upload-btn" onclick="document.getElementById('file-upload').click()">
+                    📤 Ajouter des fichiers
+                </button>
+            </div>
+            <div class="albums-container">
+                <div class="album-card" data-album="vacances">
+                    <div class="album-icon">🏖️</div>
+                    <h3>Vacances</h3>
+                    <p class="album-count">0 fichiers</p>
+                </div>
+                <div class="album-card" data-album="famille">
+                    <div class="album-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Famille</h3>
+                    <p class="album-count">0 fichiers</p>
+                </div>
+                <div class="album-card" data-album="evenements">
+                    <div class="album-icon">🎉</div>
+                    <h3>Événements</h3>
+                    <p class="album-count">0 fichiers</p>
+                </div>
+            </div>
+            <div id="media-grid" class="content-grid">
+                <!-- Les médias seront chargés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Projets -->
+    <section id="projets" class="section">
+        <div class="container">
+            <h2 class="section-title">Mes Projets Personnels</h2>
+            <button class="add-project-btn">➕ Nouveau Projet</button>
+            <div id="projects-grid" class="projects-container">
+                <!-- Les projets seront chargés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Admin -->
+    <section id="admin" class="section">
+        <div class="container">
+            <h2 class="section-title">Panneau d'Administration</h2>
+            
+            <!-- Login Form -->
+            <div id="admin-login" class="admin-login">
+                <div class="login-card">
+                    <h3>Connexion Admin</h3>
+                    <form id="login-form">
+                        <input type="password" id="admin-password" placeholder="Mot de passe" required>
+                        <button type="submit">Se connecter</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="admin-panel" class="admin-panel" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Films</h4>
+                        <p class="stat-number" id="stat-films">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Photos/Vidéos</h4>
+                        <p class="stat-number" id="stat-media">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Projets</h4>
+                        <p class="stat-number" id="stat-projects">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Espace Utilisé</h4>
+                        <p class="stat-number" id="stat-storage">0 GB</p>
+                    </div>
+                </div>
+
+                <div class="admin-actions">
+                    <h3>Actions Rapides</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="openAddFilmModal()">➕ Ajouter un film</button>
+                        <button class="action-btn" onclick="openChangePasswordModal()">🔒 Changer le mot de passe</button>
+                        <button class="action-btn" onclick="manageUsers()">👥 Gérer les utilisateurs</button>
+                        <button class="action-btn" onclick="viewLogs()">📊 Voir les logs</button>
+                        <button class="action-btn" onclick="cleanStorage()">🧹 Nettoyer le stockage</button>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Activité Récente</h3>
+                    <div id="activity-log" class="activity-list">
+                        <!-- Les logs seront chargés dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal pour les détails -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
